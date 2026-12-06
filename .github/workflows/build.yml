@@ -1,0 +1,47 @@
+name: Construir ISO de HYDRA TV
+
+on:
+  workflow_dispatch:        # botón "Run workflow" en la pestaña Actions
+  push:
+    branches: [main]
+
+permissions:
+  contents: write           # necesario para publicar la ISO en Releases
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 150
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Liberar espacio en disco
+        run: |
+          sudo rm -rf /usr/share/dotnet /opt/ghc /usr/local/lib/android /opt/hostedtoolcache/CodeQL
+          df -h /
+
+      - name: Construir la ISO (contenedor Debian trixie)
+        run: docker run --rm --privileged -v "$PWD":/work debian:trixie bash /work/tools/ci-build.sh
+
+      - name: Preparar archivos
+        run: |
+          sudo chown -R "$USER":"$USER" .
+          ISO=$(ls -1 ./*.iso | head -n1)
+          mv "$ISO" HYDRA-TV-OS.iso
+          sha256sum HYDRA-TV-OS.iso > HYDRA-TV-OS.iso.sha256
+          ls -lh HYDRA-TV-OS.iso
+          # GitHub limita cada archivo de una release a 2 GiB: si no cabe, se parte en trozos.
+          if [ "$(stat -c%s HYDRA-TV-OS.iso)" -gt 2000000000 ]; then
+            split -b 1900M -d HYDRA-TV-OS.iso HYDRA-TV-OS.iso.part
+            rm HYDRA-TV-OS.iso
+          fi
+          ls -lh HYDRA-TV-OS.iso*
+
+      - name: Publicar en Releases
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          gh release create "iso-${{ github.run_number }}" HYDRA-TV-OS.iso* \
+            --target "${{ github.sha }}" \
+            --title "HYDRA TV OS (build ${{ github.run_number }})" \
+            --notes "ISO para grabar con Rufus (modo Imagen DD). Si ves archivos .part00, .part01..., descárgalos todos en la misma carpeta y únelos en Windows con: copy /b HYDRA-TV-OS.iso.part* HYDRA-TV-OS.iso"
