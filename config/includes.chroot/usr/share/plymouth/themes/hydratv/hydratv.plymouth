@@ -1,0 +1,8 @@
+[Plymouth Theme]
+Name=HYDRA TV
+Description=Animacion de arranque de HYDRA TV OS
+ModuleName=script
+
+[script]
+ImageDir=/usr/share/plymouth/themes/hydratv
+ScriptFile=/usr/share/plymouth/themes/hydratv/hydratv.script

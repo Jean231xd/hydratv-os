@@ -1,0 +1,34 @@
+:root{--accent:#7c5cff;--bg-from:#000;--bg-to:#000;--fg:#f5f7ff;--muted:#8a90ad}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0}
+body{font-family:"DejaVu Sans",system-ui,sans-serif;color:var(--fg);overflow:hidden;cursor:default;
+  background:linear-gradient(135deg,var(--bg-from),var(--bg-to)) center/cover fixed}
+header{display:flex;justify-content:space-between;align-items:center;padding:3vh 5vw}
+.brand{display:flex;align-items:center;gap:1.2vw;font-size:3.2vh;font-weight:700;letter-spacing:.04em}
+.brand img{height:11vh;margin:-1vh 0}
+.status{display:flex;gap:2vw;font-size:2.6vh;color:var(--muted)}
+main{padding:0 5vw;max-height:78vh;overflow-y:auto;scrollbar-width:none}
+.row-title{font-size:2.6vh;color:var(--muted);margin:3vh 0 1.6vh;text-transform:uppercase;letter-spacing:.12em}
+.row{display:flex;flex-wrap:wrap;gap:1.4vw;padding:1vh 1vh 2vh}
+.tile{width:13.5vw;height:20vh;border:0;border-radius:2vh;color:var(--fg);font:inherit;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1.2vh;
+  background:#14161f;transition:transform .15s ease,box-shadow .15s ease,background .15s ease;position:relative}
+.tile .ic{width:9vh;height:9vh;display:flex;align-items:center;justify-content:center}
+.tile .ic img{width:100%;height:100%;object-fit:contain}
+.tile .ic.letter{border-radius:2vh;background:var(--accent);font-size:5vh;font-weight:700}
+.tile .nm{font-size:2.5vh;text-align:center}
+.tile .sub{font-size:2vh;color:var(--muted)}
+.tile:focus,.tile:hover{outline:none;transform:scale(1.08);background:#242736;
+  box-shadow:0 0 0 .5vh var(--accent),0 2vh 4vh rgba(0,0,0,.6)}
+.tile.on::after{content:"";position:absolute;top:1.4vh;right:1.6vh;width:1.4vh;height:1.4vh;border-radius:50%;background:#4ade80}
+.note,.err{font-size:2.4vh;color:#fca5a5;margin:1vh 0}
+footer{position:fixed;bottom:2.5vh;left:0;right:0;text-align:center;color:var(--muted);font-size:2vh}
+#toast{position:fixed;bottom:8vh;left:50%;transform:translateX(-50%);background:#1b1d29;padding:1.4vh 2.4vw;
+  border-radius:1.4vh;font-size:2.6vh;opacity:0;transition:opacity .25s;pointer-events:none;max-width:80vw;text-align:center}
+#toast.show{opacity:1}
+
+#splash{position:fixed;inset:0;z-index:100;background:#000;display:flex;align-items:center;justify-content:center;
+  animation:splash-out .7s ease 3s forwards}
+#splash img{height:82vh;max-width:90vw;object-fit:contain;animation:splash-in 1.2s ease both}
+@keyframes splash-in{from{opacity:0;transform:scale(.92)}to{opacity:1;transform:scale(1)}}
+@keyframes splash-out{to{opacity:0;visibility:hidden}}

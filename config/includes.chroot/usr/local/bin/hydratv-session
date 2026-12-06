@@ -1,0 +1,9 @@
+#!/bin/sh
+# Sesion de HYDRA TV OS (se ejecuta desde ~/.profile en tty1).
+export XDG_SESSION_TYPE=wayland
+export XDG_CURRENT_DESKTOP=sway
+export MOZ_ENABLE_WAYLAND=1
+# Permite render por software (VMs/GPU sin aceleracion); en hardware real se usa la GPU.
+export WLR_RENDERER_ALLOW_SOFTWARE=1
+mkdir -p "$HOME/.cache/hydratv"
+exec sway -c /etc/hydratv/sway.conf

@@ -1,0 +1,25 @@
+{
+  "apps": [
+    {"id": "youtube", "group": "Aplicaciones", "name": "YouTube", "icon": "/icons/youtube.svg",
+     "cmd": ["chromium", "--ozone-platform=wayland", "--class=hydratv-app", "--user-data-dir=$HOME/.cache/hydratv/youtube", "--no-first-run", "--noerrdialogs", "--enable-features=VaapiVideoDecoder", "--kiosk", "https://www.youtube.com/tv"]},
+    {"id": "netflix", "group": "Aplicaciones", "name": "Netflix", "icon": "/icons/netflix.svg",
+     "cmd": ["firefox-esr", "--kiosk", "https://www.netflix.com"]},
+    {"id": "browser", "group": "Aplicaciones", "name": "Navegador", "icon": "/icons/google.svg",
+     "cmd": ["chromium", "--ozone-platform=wayland", "--class=hydratv-app", "--user-data-dir=$HOME/.cache/hydratv/browser", "--no-first-run", "--noerrdialogs", "https://www.google.com"]},
+    {"id": "store", "group": "Aplicaciones", "name": "Tienda de apps", "icon": "/icons/store.svg", "action": "store"},
+
+    {"id": "home", "group": "Ajustes", "name": "Regresar a la TV", "icon": "/icons/tv.svg", "action": "home"},
+    {"id": "wifi", "group": "Ajustes", "name": "WiFi", "icon": "/icons/wifi.svg",
+     "cmd": ["foot", "--app-id=hydratv-app", "-e", "nmtui"]},
+    {"id": "bluetooth", "group": "Ajustes", "name": "Bluetooth", "icon": "/icons/bluetooth.svg",
+     "cmd": ["blueman-manager"]},
+    {"id": "sound", "group": "Ajustes", "name": "Sonido", "icon": "/icons/sound.svg",
+     "cmd": ["pavucontrol"]},
+    {"id": "display", "group": "Ajustes", "name": "Pantalla", "icon": "/icons/display.svg",
+     "cmd": ["wdisplays"]},
+    {"id": "reboot", "group": "Ajustes", "name": "Reiniciar", "icon": "/icons/reboot.svg",
+     "cmd": ["systemctl", "reboot"]},
+    {"id": "poweroff", "group": "Ajustes", "name": "Apagar", "icon": "/icons/power.svg",
+     "cmd": ["systemctl", "poweroff"]}
+  ]
+}

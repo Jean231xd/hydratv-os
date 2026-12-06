@@ -1,0 +1,55 @@
+# --- sesion grafica ligera ---
+sway
+xwayland
+foot
+fonts-dejavu-core
+fonts-noto-color-emoji
+libgl1-mesa-dri
+mesa-va-drivers
+va-driver-all
+intel-media-va-driver-non-free
+vainfo
+dbus-user-session
+libpam-systemd
+polkitd
+# --- apps ---
+chromium
+chromium-l10n
+firefox-esr
+firefox-esr-l10n-es-es
+flatpak
+python3
+curl
+# --- red, bluetooth, audio ---
+network-manager
+wpasupplicant
+iw
+rfkill
+wireless-regdb
+bluez
+blueman
+pipewire
+pipewire-pulse
+pipewire-alsa
+wireplumber
+alsa-utils
+pavucontrol
+wdisplays
+# --- control remoto HDMI-CEC ---
+cec-utils
+# --- firmware (WiFi, video, sonido) ---
+firmware-linux
+firmware-iwlwifi
+firmware-realtek
+firmware-atheros
+firmware-brcm80211
+firmware-sof-signed
+intel-microcode
+amd64-microcode
+# --- arranque ---
+plymouth
+plymouth-themes
+locales
+keyboard-configuration
+console-setup
+sudo

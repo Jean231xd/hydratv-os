@@ -1,0 +1,13 @@
+Window.SetBackgroundTopColor(0, 0, 0);
+Window.SetBackgroundBottomColor(0, 0, 0);
+size = Math.Min(Window.GetWidth(), Window.GetHeight()) * 0.75;
+logo.image = Image("logo.png").Scale(size, size);
+logo.sprite = Sprite(logo.image);
+logo.sprite.SetX(Window.GetWidth()  / 2 - size / 2);
+logo.sprite.SetY(Window.GetHeight() / 2 - size / 2);
+t = 0;
+fun refresh() {
+  t++;
+  logo.sprite.SetOpacity(0.75 + 0.25 * Math.Sin(t / 14));   # latido suave
+}
+Plymouth.SetRefreshFunction(refresh);

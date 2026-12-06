@@ -1,0 +1,12 @@
+#!/bin/sh
+# Se ejecuta dentro del chroot al construir la imagen.
+set -e
+chmod +x /usr/local/bin/hydratv-* /usr/local/lib/hydratv/shelld.py
+# Audio de usuario (PipeWire) y servicios de sistema
+systemctl --global enable pipewire.socket pipewire-pulse.socket wireplumber.service || true
+systemctl enable NetworkManager.service bluetooth.service || true
+# Locale
+echo "es_PE.UTF-8 UTF-8" >> /etc/locale.gen && locale-gen || true
+# Tema de arranque (si falla, el sistema arranca igual con el tema por defecto)
+plymouth-set-default-theme hydratv || true
+update-initramfs -u || true

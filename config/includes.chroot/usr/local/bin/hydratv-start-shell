@@ -1,0 +1,12 @@
+#!/bin/sh
+# Arranca (una sola vez) el demonio y el lanzador dentro de sway.
+pgrep -f hydratv/shelld.py >/dev/null || /usr/bin/python3 /usr/local/lib/hydratv/shelld.py &
+for i in 1 2 3 4 5 6 7 8 9 10; do
+  curl -fs http://127.0.0.1:8765/api/theme >/dev/null 2>&1 && break
+  sleep 0.5
+done
+pgrep -f 'class=hydratv-home' >/dev/null && exit 0
+exec chromium --ozone-platform=wayland --class=hydratv-home \
+  --user-data-dir=/tmp/hydratv-home --no-first-run --noerrdialogs \
+  --disable-infobars --disable-translate --disk-cache-dir=/dev/null \
+  --kiosk http://127.0.0.1:8765/
